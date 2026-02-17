@@ -10,11 +10,8 @@ public class Account {
     private String nif;
     private double balance;
 
-    public boolean searchWithIban(String iban){
-        if (iban.equals(iban)){
-            return true;
-        }
-        return false;
+    public boolean isAccount(String iban){
+        return this.iban.equals(iban);
     }
 
     public void modifyBalance(int quantity){
@@ -27,9 +24,6 @@ public class Account {
 
     public boolean correctSald(int quantity){
         var finalBalance = balance - quantity;
-        if (finalBalance < 0){
-            return false;
-        }
-        return true;
+        return !(finalBalance < 0);
     }
 }

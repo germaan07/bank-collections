@@ -16,7 +16,7 @@ public class Bank {
 
     public void addBalance(String iban, int quantity){
         for (Account a : accountsByIban.values()){
-            if (a.searchWithIban(iban)){
+            if (a.isAccount(iban)){
                 a.modifyBalance(quantity);
             }
         }
@@ -60,7 +60,7 @@ public class Bank {
     public void modBalance(int quantity, String iban){
         Account account = null;
         for (Account a : accountsByIban.values()){
-            if (a.searchWithIban(iban)){
+            if (a.isAccount(iban)){
                 account = a;
                 if (a.correctSald(quantity)){
                     a.modifyBalance(-quantity);
@@ -76,9 +76,9 @@ public class Bank {
 
     public void transference(int quantity, String ibanOrigin, String ibanDestination){
         for (Account a : accountsByIban.values()){
-            if (a.searchWithIban(ibanOrigin)){
+            if (a.isAccount(ibanOrigin)){
                 for (Account a2 : accountsByIban.values()){
-                    if (a2.searchWithIban(ibanDestination)){
+                    if (a2.isAccount(ibanDestination)){
                         if (a.correctSald(quantity)){
                             a.modifyBalance(-quantity);
                             a2.modifyBalance(quantity);
