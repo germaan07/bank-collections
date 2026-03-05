@@ -1,4 +1,4 @@
-package org.example.model;
+package org.ies.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
